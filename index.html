@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#6b5147"><link rel="manifest" href="manifest.webmanifest">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#a87589"><link rel="manifest" href="manifest.webmanifest">
 <title>NEW CHAPTER · My Study Journey</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -23,6 +23,81 @@ body:after{right:-8%;bottom:-12%;color:#e18caf;animation-delay:-12s;transform:ro
 .content>.section.active{width:100%;flex:0 0 auto}
 .content>.footer{margin-top:auto;padding-top:34px;padding-bottom:18px;color:#98677d;font-weight:700;letter-spacing:.5px}
 @media(prefers-reduced-motion:reduce){body:before,body:after{animation:none}}
+
+/* NEW CHAPTER · elegant dusty rose finish */
+:root{
+ --cream:#faf4f6;--paper:#fffdfd;--paper2:#f4e9ed;
+ --rose:#b98296;--rose2:#e7c4d0;--sage:#b8a9a2;--sage2:#e5d9d7;
+ --brown:#94677a;--ink:#4b3d44;--muted:#8d7c84;--line:#eadde2;
+ --shadow:0 16px 42px rgba(105,69,85,.09);--radius:20px
+}
+body{
+ background-color:#faf4f6;
+ background-image:radial-gradient(ellipse at 8% 4%,rgba(234,199,211,.26),transparent 34%),
+ radial-gradient(ellipse at 94% 82%,rgba(230,215,220,.28),transparent 35%),
+ linear-gradient(145deg,#fcf8f9,#f8eff3 55%,#fcf8f9);
+ background-attachment:fixed
+}
+body:before,body:after{display:none}
+.topbar .mini-brand{letter-spacing:.045em;color:#765565}
+.topbar .mini-brand span{color:#bd8298}
+.hero{
+ background:linear-gradient(112deg,rgba(119,75,94,.97) 0%,rgba(157,103,126,.92) 48%,rgba(188,137,157,.82) 100%);
+ box-shadow:0 18px 44px rgba(117,72,94,.17)
+}
+.hero:before{color:rgba(255,246,249,.13)}
+.hero:after{
+ background:linear-gradient(90deg,rgba(112,69,88,.96) 0%,rgba(130,79,101,.88) 38%,rgba(148,91,115,.48) 66%,rgba(148,91,115,.05) 100%)
+}
+.hero-copy h2{letter-spacing:-.025em}
+.section:before{color:rgba(185,130,150,.12)}
+.card{
+ background:rgba(255,253,253,.94);border-color:#eadde2;
+ box-shadow:0 8px 26px rgba(105,69,85,.065)
+}
+.card h3,.section-title h2{color:#644b58}
+.appreciate{
+ background:linear-gradient(120deg,#f6e7ec,#fbf4f5 62%,#f1e8e8);
+ border:1px solid #ead8df
+}
+.pill{background:#f7edf1;border-color:#eadde2;color:#765565}
+.btn{background:#fffdfd;border-color:#e7d8df;color:#594650}
+.btn.primary{background:#956b7e;border-color:#956b7e;color:#fff}
+.btn.rose{background:#e8c5d1;border-color:#e8c5d1;color:#674b59}
+input,select,textarea{background:#fffdfd;border-color:#e7d9df}
+input:focus,select:focus,textarea:focus{border-color:#bd8298;box-shadow:0 0 0 3px rgba(189,130,152,.14)}
+th{background:#f3e7ec;color:#735866}
+tbody tr:hover{background:#fcf4f7}
+.empty{background:#fdf8fa;border-color:#e8d7df}
+.course-card,.semester-course-group{background:#fffafb;border-color:#eadde2}
+.session{background:#f7eef2;border-color:#ebdce3}
+.session-num{color:#a56f87}
+.file-link{background:#f6eaf0;border-color:#e8d6df;color:#79576a}
+.notice{background:#f7eaf0;color:#79576a}
+.auth-card{background:rgba(255,253,253,.97);border-color:#eadde2}
+.auth-card h1 span{color:#b47d93}
+.auth-card a{color:#95677d}
+.balance{background:linear-gradient(125deg,#a47b8d,#765568);color:#fffafd}
+.balance .muted{color:#f0dfe7}
+.progress{background:#f0e5e9}
+.progress i{background:linear-gradient(90deg,#c78da4,#e5bdca)}
+.top-tabs button,.course-tabs button{background:#fffafb;border-color:#eadde2}
+.top-tabs button.active,.course-tabs button.active{background:#956b7e;border-color:#956b7e;color:#fff}
+.calendar-day{background:#fffafb}
+.calendar-day.selected{background:#f3e1e9;border-color:#bd8298}
+.calendar-day.today{outline-color:#bd8298}
+.calendar-day.birthday{box-shadow:inset 0 0 0 2px #c88eaa;background:#fff1f6}
+.calendar-day .dayevent.note-label,.calendar-day .dayevent.birthday-label{color:#a85e83}
+.calendar-item{background:#fffafb;border-color:#eadde2}
+.calendar-item.note-item,.calendar-item.birthday-item{background:#fff1f6;border-color:#efcddd;color:#925875}
+.calendar-item.academic-item{background:#f1f3f8;border-color:#dce1ed;color:#596985}
+.semester-chart-track,.course-bar-track{background:#f0e7eb}
+.semester-chart-fill,.course-bar-fill{background:linear-gradient(90deg,#c58ba3,#e4bdcb)}
+.content>.footer{color:#967486}
+@media(max-width:680px){
+ .hero{background:linear-gradient(112deg,rgba(119,75,94,.97),rgba(157,103,126,.9))}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
