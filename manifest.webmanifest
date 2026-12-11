@@ -1,0 +1,9 @@
+{
+  "name": "NEW CHAPTER Study Planner",
+  "short_name": "NEW CHAPTER",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff8fb",
+  "theme_color": "#d88eaa",
+  "icons": []
+}
