@@ -26,6 +26,96 @@ const SUPABASE_ANON_KEY="sb_publishable_TGSrB4D74Zy8lhC6LabT1Q_h319uxTw";
 const coursesBySemester={1:[["EMBS4101","Manajemen",4,"TTM"],["EMBS4102","Pengantar Bisnis",3,"TTM"],["EMBS4103","Organisasi",3,"TUTON"],["MKDI4201","Bahasa Inggris",3,"TUTON"],["MKWN4101","Pendidikan Agama Islam",3,"TUTON"],["MKWN4108","Bahasa Indonesia",2,"TUTON"]]};
 let sb,user,courseCache=[],taskCache=[],cashCache=[];
 function showMsg(t){const e=document.getElementById('authMsg');e.textContent=t;e.classList.remove('hidden')}
-function setup(){if(sb)return;sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);sb.auth.onAuthStateChange(async(event)=>{if(event==='PASSWORD_RECOVERY'){const next=prompt('Masukkan password baru (minimal 6 karakter):');if(!next)return showMsg('Reset dibatalkan. Buka link email lagi untuk mengulang.');if(next.length<6)return showMsg('Password minimal 6 karakter. Buka link email lagi untuk mengulang.');const {error}=await sb.auth.updateUser({password:next});if(error)return showMsg('Password belum berubah: '+error.message);alert('Password berhasil diganti. Silakan masuk ke NEW CHAPTER.');}})}
-async function requestPasswordReset(){setup();const email=document.getElementById('email').value.trim();if(!email)return showMsg('Masukkan email akunmu dulu, lalu tekan Lupa password.');const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.href.split('#')[0].split('?')[0]});if(error)return showMsg(error.message);showMsg('Link reset password sudah diminta. Cek Inbox, Spam, dan Promotions emailmu.')}
->
+function setup(){
+  if(sb) return;
+  if(!window.supabase || !window.supabase.createClient){
+    showMsg("Layanan login belum termuat. Periksa koneksi internet lalu muat ulang halaman.");
+    throw new Error("Supabase JS library not loaded");
+  }
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  sb.auth.onAuthStateChange((event,session)=>{
+    if(event==="PASSWORD_RECOVERY"){
+      const next=prompt("Masukkan password baru (minimal 6 karakter):");
+      if(!next){showMsg("Reset dibatalkan. Buka tautan email lagi untuk mengulang.");return;}
+      if(next.length<6){showMsg("Password minimal 6 karakter. Buka tautan email lagi untuk mengulang.");return;}
+      sb.auth.updateUser({password:next}).then(({error})=>{
+        if(error) showMsg("Password belum berubah: "+error.message);
+        else showMsg("Password berhasil diganti. Silakan masuk.");
+      });
+      return;
+    }
+    if(session && session.user){user=session.user;showApp();}
+  });
+}
+function showApp(){
+  document.getElementById("auth").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  const hello=document.getElementById("hello");
+  if(hello) hello.textContent="Selamat datang di NEW CHAPTER. 💗";
+}
+async function signIn(){
+  try{
+    setup();
+    const email=document.getElementById("email").value.trim();
+    const password=document.getElementById("password").value;
+    if(!email || !password){showMsg("Isi email dan password terlebih dahulu.");return;}
+    const btn=document.querySelector('#auth button[onclick="signIn()"]');
+    if(btn){btn.disabled=true;btn.textContent="Memeriksa...";}
+    const {data,error}=await sb.auth.signInWithPassword({email,password});
+    if(error){showMsg("Belum bisa masuk: "+error.message);return;}
+    user=data.user;
+    showApp();
+  }catch(err){
+    showMsg("Login belum dapat diproses: "+(err && err.message ? err.message : "Periksa koneksi lalu coba lagi."));
+  }finally{
+    const btn=document.querySelector('#auth button[onclick="signIn()"]');
+    if(btn){btn.disabled=false;btn.textContent="Masuk";}
+  }
+}
+async function signUp(){
+  try{
+    setup();
+    const email=document.getElementById("email").value.trim();
+    const password=document.getElementById("password").value;
+    if(!email || !password){showMsg("Isi email dan password terlebih dahulu.");return;}
+    if(password.length<6){showMsg("Password minimal 6 karakter.");return;}
+    const {data,error}=await sb.auth.signUp({email,password});
+    if(error){showMsg(error.message);return;}
+    showMsg(data.session ? "Akun berhasil dibuat." : "Pendaftaran diproses. Periksa email untuk konfirmasi.");
+  }catch(err){showMsg("Pendaftaran belum dapat diproses: "+(err && err.message ? err.message : "Coba lagi."));}
+}
+async function signOut(){
+  if(sb) await sb.auth.signOut();
+  user=null;
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("auth").classList.remove("hidden");
+}
+async function requestPasswordReset(){
+  try{
+    setup();
+    const email=document.getElementById("email").value.trim();
+    if(!email){showMsg("Masukkan email akunmu dulu, lalu tekan Lupa password.");return;}
+    const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.href.split("#")[0].split("?")[0]});
+    if(error){showMsg(error.message);return;}
+    showMsg("Permintaan reset diproses. Cek Inbox, Spam, dan Promotions.");
+  }catch(err){showMsg("Permintaan reset belum dapat diproses: "+(err && err.message ? err.message : "Coba lagi."));}
+}
+function showPage(name,button){
+  document.querySelectorAll("main.content section").forEach(s=>s.classList.add("hidden"));
+  const page=document.getElementById("page-"+name);
+  if(page) page.classList.remove("hidden");
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  if(button) button.classList.add("active");
+}
+async function init(){
+  try{
+    setup();
+    const {data,error}=await sb.auth.getSession();
+    if(error) throw error;
+    if(data.session && data.session.user){user=data.session.user;showApp();}
+  }catch(err){showMsg("Koneksi login belum siap: "+(err && err.message ? err.message : "Muat ulang halaman."));}
+}
+init();
+</script>
+</body>
+</html>
