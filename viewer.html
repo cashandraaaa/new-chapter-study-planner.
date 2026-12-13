@@ -16,6 +16,27 @@ button,select{border-color:#e7d8df;background:#fffdfd;color:#594650}
 .bar{background:#f0e7eb}.bar i{background:linear-gradient(90deg,#c58ba3,#e4bdcb)}
 
 .viewer-chart{display:flex;align-items:flex-end;gap:16px;min-height:250px;overflow-x:auto;padding:20px 8px 8px;border-bottom:1px solid var(--line)}.viewer-chart-item{flex:1 0 76px;max-width:130px;height:230px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px}.viewer-chart-column{height:175px;width:42px;background:#f0e7eb;border-radius:9px 9px 0 0;display:flex;align-items:flex-end;overflow:hidden}.viewer-chart-column i{display:block;width:100%;background:linear-gradient(180deg,#c58ba3,#956b7e);border-radius:9px 9px 0 0}.viewer-chart-item span{font-size:11px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.viewer-chart-item small{font-size:10px;color:var(--muted)}.primary{background:#956b7e;color:#fff;border:0;padding:10px 16px;border-radius:12px}.viewer-hero-copy{display:none}
+
+/* Banner artwork: preserve the full image on desktop and mobile */
+
+.viewer-hero,.hero.viewer-hero{
+  background-image:url("./HIjau%20dan%20Kuning%20Modern%20Motivasi%20Harian%20Sampul%20Facebook_20261214_003533_0000.png") !important;
+  background-repeat:no-repeat !important;
+  background-position:center center !important;
+  background-size:contain !important;
+  background-color:#f6e5a9 !important;
+  width:100%;
+  aspect-ratio:2.92 / 1;
+  height:auto;
+  min-height:0 !important;
+  max-height:none !important;
+  padding:0 !important;
+  overflow:hidden;
+}
+.viewer-hero-copy{display:none !important}
+@media(max-width:600px){
+ .viewer-hero,.hero.viewer-hero{aspect-ratio:2.92 / 1;padding:0 !important}
+}
 </style></head><body><main class="wrap">
 <header class="top"><div><div class="brand">NEW <span>CHAPTER</span> ♡</div><div class="sub">Study Journey · UT S1 Manajemen</div></div><span class="pill">VIEWER · READ ONLY</span></header>
 <div id="status" class="card">Memuat Study Planner…</div><div id="visitorGate" class="card hide"><h3>Welcome to my Study Journey ♡</h3><p class="sub">Boleh kenalan dulu? Isi nama atau panggilan. Kalau ingin anonim, boleh dikosongkan.</p><label for="visitorName">Nama / panggilan</label><input id="visitorName" maxlength="80" placeholder="Tulis nama atau anonim…"><button class="primary" style="margin-top:10px" onclick="enterViewer()">Masuk ke Viewer</button></div>
