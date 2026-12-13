@@ -17,24 +17,26 @@ button,select{border-color:#e7d8df;background:#fffdfd;color:#594650}
 
 .viewer-chart{display:flex;align-items:flex-end;gap:16px;min-height:250px;overflow-x:auto;padding:20px 8px 8px;border-bottom:1px solid var(--line)}.viewer-chart-item{flex:1 0 76px;max-width:130px;height:230px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px}.viewer-chart-column{height:175px;width:42px;background:#f0e7eb;border-radius:9px 9px 0 0;display:flex;align-items:flex-end;overflow:hidden}.viewer-chart-column i{display:block;width:100%;background:linear-gradient(180deg,#c58ba3,#956b7e);border-radius:9px 9px 0 0}.viewer-chart-item span{font-size:11px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.viewer-chart-item small{font-size:10px;color:var(--muted)}.primary{background:#956b7e;color:#fff;border:0;padding:10px 16px;border-radius:12px}.viewer-hero-copy{display:none}
 
-/* Banner artwork: preserve the full image on desktop and mobile */
-
+/* Responsive Viewer banner: native image ratio adapts to screen width */
 .viewer-hero,.hero.viewer-hero{
-  background-image:url("./91e205b675dd9fdf034b6616fc0498fd.jpg") !important;
-  background-repeat:no-repeat !important;
-  background-position:center center !important;
-  background-size:contain !important;
-  background-color:#f6e5a9 !important;
-  width:100%;
-  aspect-ratio:2.92 / 1;
-  height:auto;
-  min-height:0 !important;
-  max-height:none !important;
-  padding:0 !important;
-  overflow:hidden;
+ display:block !important;
+ width:100% !important;
+ height:auto !important;
+ min-height:0 !important;
+ max-height:none !important;
+ aspect-ratio:auto !important;
+ padding:0 !important;
+ overflow:hidden;
+ background:none !important;
 }
-.viewer-hero-copy{display:none !important}
-@media(max-width:600px){
+.viewer-banner-art{
+ display:block;
+ width:100%;
+ height:auto;
+ max-width:100%;
+ object-fit:contain;
+}
+.viewer-hero-copy{display:none !important}@media(max-width:600px){
  .viewer-hero,.hero.viewer-hero{aspect-ratio:2.92 / 1;padding:0 !important}
 }
 
@@ -56,7 +58,7 @@ button,select{border-color:#e7d8df;background:#fffdfd;color:#594650}
 <header class="top"><div><div class="brand">NEW <span>CHAPTER</span> ♡</div><div class="sub">Study Journey · UT S1 Manajemen</div></div><span class="pill">VIEWER · READ ONLY</span></header>
 <div id="status" class="card">Memuat Study Planner…</div><div id="visitorGate" class="card hide"><h3>Welcome to my Study Journey ♡</h3><p class="sub">Boleh kenalan dulu? Isi nama atau panggilan. Kalau ingin anonim, boleh dikosongkan.</p><label for="visitorName">Nama / panggilan</label><input id="visitorName" maxlength="80" placeholder="Tulis nama atau anonim…"><button class="primary" style="margin-top:10px" onclick="enterViewer()">Masuk ke Viewer</button></div>
 <div id="content" class="hide">
-<section class="hero viewer-hero"><div class="viewer-hero-copy"><div class="sub">A NEW SEMESTER, A FRESH START</div><h1>Pelan-pelan, yang penting berjalan. 🌷</h1><p>Setiap halaman adalah bagian dari perjalananmu. Kamu tidak harus sempurna, cukup terus melangkah.</p><div class="muted" style="margin-top:10px;font-size:12px">Study Journey · Halaman ini hanya untuk melihat.</div></div></section>
+<section class="hero viewer-hero"><img class="viewer-banner-art" src="./91e205b675dd9fdf034b6616fc0498fd.jpg" alt="Banner Viewer"><div class="viewer-hero-copy"><div class="sub">A NEW SEMESTER, A FRESH START</div><h1>Pelan-pelan, yang penting berjalan. 🌷</h1><p>Setiap halaman adalah bagian dari perjalananmu. Kamu tidak harus sempurna, cukup terus melangkah.</p><div class="muted" style="margin-top:10px;font-size:12px">Study Journey · Halaman ini hanya untuk melihat.</div></div></section>
 <nav class="tabs"><button class="active" data-tab="dashboard" onclick="showTab('dashboard',this)">⌂ Dashboard</button><button data-tab="courses" onclick="showTab('courses',this)">▤ Mata Kuliah</button><button data-tab="calendar" onclick="showTab('calendar',this)">▦ Kalender</button></nav>
 <section id="tab-dashboard"><div class="card"><div class="calendar-head"><div><h2 style="margin:0">My Dashboard</h2><div class="sub">Ringkasan perjalanan akademik</div></div><select id="dashSem" onchange="renderDashboard()"></select></div><div class="grid" id="stats"></div></div><div class="card" style="background:linear-gradient(135deg,#fff5f8,#fffaf4)"><div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><img id="viewerMamaPhoto" class="hide" alt="Foto bersama Mama" style="width:190px;max-height:250px;object-fit:cover;border-radius:16px"><div style="flex:1;min-width:220px"><h3>Untuk Mama ♡</h3><p id="viewerMamaQuote" style="font:italic 1.1rem Georgia,serif;line-height:1.8"></p><p id="viewerMainQuote" class="sub"></p><p id="viewerJourneyQuote" style="font:italic 1rem Georgia,serif;line-height:1.8"></p></div></div></div><div class="card"><h3>Progress Akademik Keseluruhan</h3><div class="grid" id="overview"></div></div><div class="card"><h3>Diagram Mata Kuliah per Semester</h3><div id="progress"></div></div><div class="card" id="viewerMessages"><h3>💌 Pesan untukku</h3><p class="sub">Ada yang ingin disampaikan untukku? Tulis disini aja, aku terbuka untuk segala bentuk kritik dan saran🫶</p><label for="messageName">Nama / panggilan</label><input id="messageName" maxlength="80" placeholder="Tulis nama atau anonim"><label for="messageText">Pesan</label><textarea id="messageText" maxlength="2000" placeholder="Ada yang ingin disampaikan untukku? Tulis disini aja, aku terbuka untuk segala bentuk kritik dan saran🫶"></textarea><button class="primary" style="margin-top:10px" onclick="sendViewerMessage()">Kirim pesan ♡</button><div id="myMessages" class="sub" style="margin-top:14px"></div></div></section>
 <section id="tab-courses" class="hide"><div class="card"><div class="calendar-head"><div><h2 style="margin:0">My Courses</h2><div class="sub">Rekap sesi, tugas, dan nilai</div></div><select id="courseSem" onchange="renderCourses()"></select></div><div id="courseList"></div></div></section>
