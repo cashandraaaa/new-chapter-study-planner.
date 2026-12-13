@@ -37,6 +37,19 @@ button,select{border-color:#e7d8df;background:#fffdfd;color:#594650}
 @media(max-width:600px){
  .viewer-hero,.hero.viewer-hero{aspect-ratio:2.92 / 1;padding:0 !important}
 }
+
+/* Temporary: clear banner artwork; prepare square 1:1 slot */
+
+.viewer-hero,.hero.viewer-hero{
+ background-image:none !important;
+ background-color:#f8edf1 !important;
+ aspect-ratio:1 / 1 !important;
+ width:min(100%,560px) !important;
+ height:auto !important; min-height:0 !important; max-height:none !important;
+ padding:0 !important;
+}
+.viewer-hero-copy{display:none !important}
+
 </style></head><body><main class="wrap">
 <header class="top"><div><div class="brand">NEW <span>CHAPTER</span> ♡</div><div class="sub">Study Journey · UT S1 Manajemen</div></div><span class="pill">VIEWER · READ ONLY</span></header>
 <div id="status" class="card">Memuat Study Planner…</div><div id="visitorGate" class="card hide"><h3>Welcome to my Study Journey ♡</h3><p class="sub">Boleh kenalan dulu? Isi nama atau panggilan. Kalau ingin anonim, boleh dikosongkan.</p><label for="visitorName">Nama / panggilan</label><input id="visitorName" maxlength="80" placeholder="Tulis nama atau anonim…"><button class="primary" style="margin-top:10px" onclick="enterViewer()">Masuk ke Viewer</button></div>
