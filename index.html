@@ -104,7 +104,28 @@ tbody tr:hover{background:#fcf4f7}
 .dashboard-chart-fill{width:100%;min-height:0;background:linear-gradient(180deg,#d9a3b8,#a97891);border-radius:9px 9px 0 0;transition:height .25s ease}
 .dashboard-chart-name{font-size:11px;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
 .dashboard-chart-sub{font-size:10px;color:var(--muted)}
-.password-field{display:flex;gap:8px;align-items:center}.password-field input{flex:1;min-width:0}.password-toggle{width:auto;white-space:nowrap;padding:10px 14px}.activity-entry{padding:13px 0;border-bottom:1px solid var(--line)}.activity-entry:last-child{border-bottom:0}</style>
+.password-field{display:flex;gap:8px;align-items:center}.password-field input{flex:1;min-width:0}.password-toggle{width:auto;white-space:nowrap;padding:10px 14px}.activity-entry{padding:13px 0;border-bottom:1px solid var(--line)}.activity-entry:last-child{border-bottom:0}
+/* Banner artwork: preserve the full image on desktop and mobile */
+
+.hero{
+  background-image:url("./White%20Clean%20Aesthetics%20Inspirational%20Facebook%20Cover_20261214_003006_0000.png") !important;
+  background-repeat:no-repeat !important;
+  background-position:center center !important;
+  background-size:contain !important;
+  background-color:#f7dce5 !important;
+  width:calc(100% - 44px);
+  aspect-ratio:2.92 / 1;
+  height:auto;
+  min-height:0 !important;
+  max-height:none !important;
+  padding:0 !important;
+  display:block !important;
+}
+.hero-copy,.hero:before,.hero:after{display:none !important}
+@media(max-width:600px){
+ .hero{width:calc(100% - 20px);aspect-ratio:2.92 / 1;margin:10px}
+}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
