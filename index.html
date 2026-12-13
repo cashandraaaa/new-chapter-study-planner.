@@ -125,6 +125,20 @@ tbody tr:hover{background:#fcf4f7}
 @media(max-width:600px){
  .hero{width:calc(100% - 20px);aspect-ratio:2.92 / 1;margin:10px}
 }
+
+/* Temporary: clear banner artwork; prepare square 1:1 slot */
+
+.hero{
+ background-image:none !important;
+ background-color:#f8edf1 !important;
+ aspect-ratio:1 / 1 !important;
+ width:min(calc(100% - 44px), 560px) !important;
+ height:auto !important; min-height:0 !important; max-height:none !important;
+ padding:0 !important; display:block !important;
+}
+.hero-copy,.hero:before,.hero:after{display:none !important}
+@media(max-width:600px){.hero{width:calc(100% - 20px) !important}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
