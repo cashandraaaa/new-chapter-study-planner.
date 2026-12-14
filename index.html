@@ -126,20 +126,21 @@ tbody tr:hover{background:#fcf4f7}
  .hero{width:calc(100% - 20px);aspect-ratio:2.92 / 1;margin:10px}
 }
 
-/* Owner banner: show the newly uploaded artwork without cropping its text */
+/* Owner banner: fill the available width; crop only decorative top/bottom edges */
 .hero{
  background-image:url("./3196962a9fd0cef2c9d8d1a5952d79c9.jpg") !important;
  background-color:#f8edf1 !important;
- background-size:contain !important;
- background-position:center !important;
+ background-size:cover !important;
+ background-position:center center !important;
  background-repeat:no-repeat !important;
- aspect-ratio:16 / 9 !important;
- width:min(calc(100% - 44px), 960px) !important;
+ aspect-ratio:2.92 / 1 !important;
+ width:100% !important;
+ max-width:none !important;
  height:auto !important; min-height:0 !important; max-height:none !important;
  padding:0 !important; display:block !important;
 }
 .hero-copy,.hero:before,.hero:after{display:none !important}
-@media(max-width:600px){.hero{width:calc(100% - 20px) !important;aspect-ratio:16 / 9 !important}}
+@media(max-width:600px){.hero{width:100% !important;aspect-ratio:2.92 / 1 !important}}
 
 
 /* Dashboard: three progress bars for every course */
